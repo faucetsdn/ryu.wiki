@@ -54,21 +54,20 @@ You must create a bridge preliminarily.
 
     # ovs-vsctl add-br br-int
 
-#### VLAN network
+#### VLAN network  (Juno and later)
 
-    [ovs]
-    bridge_mappings = <physical-net-name>:<bridge-name>
+    [aget]
+    physical_interface_mappings = <physical-net-name>:<interface>
 
 You must create bridges preliminarily.
 
     # ovs-vsctl add-br br-int
-    # ovs-vsctl add-br <physical-net-bridge-name>
 
-And if you want to connect other nodes,
+If you want to connect other nodes,
 
     # ovs-vsctl add-port <physical-net-bridge-name> <interface>
 
-For example use a VLAN network on an one node.  (Juno and later)
+For example use a VLAN network on an one node.
 
     # ovs-vsctl add-br br-int
 
@@ -84,7 +83,21 @@ For example use a VLAN network on an one node.  (Juno and later)
     [agent]
     physical_interface_mappings = physnet1:eth1
 
-For example use a VLAN network on an one node.  (IceHouse)
+#### VLAN network  (IceHouse)
+
+    [ovs]
+    bridge_mappings = <physical-net-name>:<bridge-name>
+
+You must create bridges preliminarily.
+
+    # ovs-vsctl add-br br-int
+    # ovs-vsctl add-br <physical-net-bridge-name>
+
+And if you want to connect other nodes,
+
+    # ovs-vsctl add-port <physical-net-bridge-name> <interface>
+
+For example use a VLAN network on an one node.
 
     # ovs-vsctl add-br br-int
     # ovs-vsctl add-br br-eth1
