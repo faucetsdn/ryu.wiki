@@ -3,7 +3,25 @@ as OpenFlow library, with OpenStack.
 If you are not familiar with OpenStack installation, please refer to
 OpenStack documentation.
 
-# Setup with devstack
+# Setup with devstack  (Juno and later)
+
+### localrc
+
+    Q_ML2_PLUGIN_MECHANISM_DRIVERS=ofagent,l2population
+    Q_AGENT=ofagent
+
+For example, the following localrc snippet makes devstack
+configure a VLAN network.
+
+    Q_PLUGIN=ml2
+    ENABLE_TENANT_VLANS=True
+    ML2_VLAN_RANGES=physnet1:100:199
+    PHYSICAL_NETWORK=physnet1
+    OVS_PHYSICAL_BRIDGE=br-eth0
+    Q_ML2_PLUGIN_MECHANISM_DRIVERS=ofagent,l2population
+    Q_AGENT=ofagent
+
+# Setup with devstack  (IceHouse)
 
 ### localrc
 
