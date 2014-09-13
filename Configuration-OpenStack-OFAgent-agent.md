@@ -47,7 +47,7 @@ configure a VLAN network.
 Configure the following keys in addition to a [ML2 configuration](https://wiki.openstack.org/wiki/Neutron/ML2).  
 
 Specify ofagent and l2population mechanism driver.
-From Juno, ofagent configuration without l2population is not supported.
+From Juno, ofagent does not support configuration without l2population.
 
     [ml2]
     mechanism_drivers = ofagent,l2population
