@@ -81,8 +81,8 @@ For example use a VLAN network on an one node.  (Juno and later)
     [ml2_type_vlan]
     network_vlan_ranges = physnet1:100:199
 
-    [ovs]
-    bridge_mappings = physnet1:eth1
+    [agent]
+    physical_interface_mappings = physnet1:eth1
 
 For example use a VLAN network on an one node.  (IceHouse)
 
