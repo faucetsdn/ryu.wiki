@@ -68,7 +68,24 @@ And if you want to connect other nodes,
 
     # ovs-vsctl add-port <physical-net-bridge-name> <interface>
 
-For example use a VLAN network on an one node.
+For example use a VLAN network on an one node.  (Juno)
+
+    # ovs-vsctl add-br br-int
+    # ovs-vsctl add-br br-eth1
+
+    # cat /etc/neutron/plugin/ml2/ml2_conf.ini
+    [ml2]
+    tenant_network_types = vlan
+    type_drivers = vlan
+    mechanism_drivers = ofagent
+
+    [ml2_type_vlan]
+    network_vlan_ranges = physnet1:100:199
+
+    [ovs]
+    bridge_mappings = physnet1:eth1
+
+For example use a VLAN network on an one node.  (IceHouse)
 
     # ovs-vsctl add-br br-int
     # ovs-vsctl add-br br-eth1
