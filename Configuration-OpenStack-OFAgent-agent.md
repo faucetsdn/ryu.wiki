@@ -3,7 +3,15 @@ as OpenFlow library, with OpenStack.
 If you are not familiar with OpenStack installation, please refer to
 OpenStack documentation.
 
-# Setup with devstack  (Juno and later)
+# Setup with devstack  (Kilo and later)
+
+Configure the following keys in addition to a configuration of Juno.
+
+### localrc
+
+    enable_plugin networking-ofagent git://git.openstack.org/stackforge/networking-ofagent
+
+# Setup with devstack  (Juno)
 
 ### localrc
 
@@ -40,6 +48,11 @@ configure a VLAN network.
     Q_AGENT=ofagent
 
 # Setup without devstack
+
+The OpenFlow Agent agent isn't contained neutron tree since Kilo.
+So you will need to separately install networking-ofagent.
+
+    $ sudo pip install networking-ofagent
 
 ## Neutron Server Node
 
