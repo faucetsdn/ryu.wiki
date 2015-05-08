@@ -156,3 +156,13 @@ For example:
     Compiled Sep 23 2013 14:53:13
     OpenFlow versions 0x1:0x4
     $
+
+NOTE: The OpenFlow Agent agent requires a ryu version of the flowing:
+networking-ofagent pip package will automatically install ryu.
+
+Icehouse: 3.18 or less
+
+Juno and later: 3.19 or later
+
+    $ sudo pip install ryu[==3.xx]
+    $
