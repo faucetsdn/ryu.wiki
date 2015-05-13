@@ -50,7 +50,7 @@ configure a VLAN network.
 # Setup without devstack
 
 The OpenFlow Agent agent isn't contained neutron tree since Kilo.
-So you will need to separately install networking-ofagent.
+So you will need to separately install networking-ofagent in Kilo and later.
 
     $ sudo pip install networking-ofagent
 
