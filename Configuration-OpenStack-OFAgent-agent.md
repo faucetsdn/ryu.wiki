@@ -9,7 +9,7 @@ Configure the following keys in addition to a configuration of Juno.
 
 ### localrc
 
-    enable_plugin networking-ofagent git://git.openstack.org/stackforge/networking-ofagent
+    enable_plugin networking-ofagent git://git.openstack.org/openstack/networking-ofagent
 
 # Setup with devstack  (Juno)
 
