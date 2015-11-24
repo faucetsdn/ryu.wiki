@@ -5,13 +5,13 @@ OpenStack documentation.
 
 If you use an environments installing from a distribution package, this document
 may not match your environment. 
-Package maintainers will add their patches to original codes. So we don't know about
+Package maintainers will add some customized patches to original codes. So we don't know about
 results come from the environment.
 Please ask questions about them to its maintainer or ML.
 
 # Attention
 
-You sholud use OVS agent rather than OFAgent agent.
+You sholud use OVS agent rather than OFAgent agent, if you begin to use OFAgent agent from now on.
 OVS agent gained a native interface using Ryu since Liberty.
 
 We also plan to deprecate OFAgent agent in Mitaka and remove it in next N cycle,
