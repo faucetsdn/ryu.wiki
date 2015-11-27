@@ -20,24 +20,41 @@ so Mitaka will be the last release of OFAgent agent.
 # Setup with devstack
 
 ### localrc
+Configure the following keys in addition to a [ML2 configuration](https://wiki.openstack.org/wiki/Neutron/ML2).  
 
-    enable_plugin networking-ofagent git://git.openstack.org/openstack/networking-ofagent
     Q_ML2_PLUGIN_MECHANISM_DRIVERS=ofagent,l2population
     Q_AGENT=ofagent
     Q_ML2_PLUGIN_FLAT_TYPE_OPTIONS='flat_networks=\*'
+    Q_USE_PROVIDERNET_FOR_PUBLIC=True
+    Q_USE_PUBLIC_VETH=True
+    PUBLIC_BRIDGE=br-int
+    PUBLIC_PHYSICAL_NETWORK=public
+    OFAGENT_PHYSICAL_INTERFACE_MAPPINGS=public:veth-pub-int
+    enable_plugin networking-ofagent git://git.openstack.org/openstack/networking-ofagent
 
 For example, the following localrc snippet makes devstack
-configure a VLAN network.
+configure a VXLAN network.
 
-    enable_plugin networking-ofagent git://git.openstack.org/openstack/networking-ofagent
+    disable_service n-net tempest
+    enable_service q-svc q-agt q-dhcp q-l3 q-meta q-metering
+    VERBOSE=True
+    VIRT_DRIVER=libvirt
     Q_PLUGIN=ml2
-    ENABLE_TENANT_VLANS=True
-    ML2_VLAN_RANGES=physnet1:100:199
-    PHYSICAL_NETWORK=physnet1
-    OVS_PHYSICAL_BRIDGE=br-eth0
-    Q_ML2_PLUGIN_MECHANISM_DRIVERS=ofagent,l2population
     Q_AGENT=ofagent
     Q_ML2_PLUGIN_FLAT_TYPE_OPTIONS='flat_networks=\*'
+    Q_ML2_PLUGIN_MECHANISM_DRIVERS=ofagent,l2population
+    Q_USE_PROVIDERNET_FOR_PUBLIC=True
+    Q_USE_PUBLIC_VETH=True
+    ENABLE_TENANT_TUNNELS=True
+    PUBLIC_BRIDGE=br-int
+    PUBLIC_PHYSICAL_NETWORK=public
+    OFAGENT_PHYSICAL_INTERFACE_MAPPINGS=public:veth-pub-int
+    enable_plugin networking-ofagent git://git.openstack.org/openstack/networking-ofagent
+    DATABASE_PASSWORD=secrete
+    RABBIT_PASSWORD=secrete
+    SERVICE_TOKEN=secrete
+    SERVICE_PASSWORD=secrete
+    ADMIN_PASSWORD=secrete
 
 # Setup without devstack
 
@@ -65,15 +82,15 @@ Configure general options.
     l2_population = True
     get_datapath_retry_times = 60
 
-Configure either GRE or VLAN.
+Configure either VXLAN or VLAN.
 
-#### GRE tunneling
+#### VXLAN tunneling
 
     [ovs]
     local_ip=<physical-net-ip>
 
     [agent]
-    tunnel_types = gre
+    tunnel_types = vxlan
 
 You must create a bridge preliminarily.
 
