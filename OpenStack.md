@@ -1,3 +1,11 @@
+# Notification:
+
+The OFAgent agent had been removed in favor of OpenvSwitch mechanism driver with "native"
+of_interface in the Neuton release. And the Mitaka and earlier releases are in the EOL status
+[(openstack Releases list)](https://releases.openstack.org/).
+
+So the following is left as history.
+
 # Using Ryu Network Operating System with OpenStack as Network controller!
 
 ## Configuration OpenStack OFAgent agent
