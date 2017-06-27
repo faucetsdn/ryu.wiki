@@ -12,10 +12,11 @@ Please ask questions about them to its maintainer or ML.
 # Attention
 
 You sholud use OVS agent rather than OFAgent agent, if you begin to use OFAgent agent from now on.
-OVS agent gained a native interface using Ryu since Liberty.
+OVS agent gained a native interface using Ryu in the Liberty.
 
-We also plan to deprecate OFAgent agent in Mitaka and remove it in next N cycle,
-so Mitaka will be the last release of OFAgent agent.
+The OFAgent agent had been removed in the Neuton cycle,
+so Mitaka is the last release of OFAgent agent
+And it will not be maintained anymore as currently the Mitaka is in the EOL status. 
 
 # Setup with devstack
 
